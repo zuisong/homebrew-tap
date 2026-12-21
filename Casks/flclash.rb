@@ -1,6 +1,6 @@
 cask "flclash" do
-  version "0.9.6"
-  sha256 "ca57f25f2f24f5c5a1891951204a7ab1b41c4676b831ddeda8e8d27f0aa1a899"
+  version "0.9.7"
+  sha256 "d7af796411493b5dbdd0771d48d7eb83bb2677da3470134a8255a466c889a498"
 
   url "https://github.com/chen08209/FlClash/releases/download/v#{version}/FlClash-#{version}-macos-arm64.dmg"
   name "FlClash"
