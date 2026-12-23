@@ -1,6 +1,6 @@
 cask "wake" do
-  version "0.10.4"
-  sha256 "66293153bb9ebe98bedf2757c353fcdcbc81a6ee04a02537279a37dd2a682da7"
+  version "0.11.2"
+  sha256 "61a8b6b00aa678817a880f505cc38ca23e4a3e4721ce88b023f45747afb401e0"
 
   url "https://github.com/iAmCorey/Wake/releases/download/v#{version}/Wake-#{version}-macos.zip"
   name "Wake"
