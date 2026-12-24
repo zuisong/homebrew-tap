@@ -1,10 +1,17 @@
 cask "rebased" do
-  version "1.1.1"
-  sha256 "fa9b333ae62d46347b295e6da0f8478e27fa24dd82ae08385c79303771ef366e"
+  version "1.1.26"
 
-  url "https://github.com/DetachHead/rebased/releases/download/#{version}/rebased-aarch64.dmg"
+  on_macos do
+    arch arm: "-aarch64"
+
+    sha256 arm:   "155e8ebfe86646345c4e524abb7467da9e7dfa9de44f328b8ffc37bf04ab8615",
+           intel: "7c705233e7b4bc703c2aebf013baf75e5eb827b8d195256d79b946fe35232ac6"
+
+    url "https://github.com/DetachHead/rebased/releases/download/#{version}/rebased#{arch}.dmg"
+  end
+
   name "Rebased"
-  desc "Open-source remake of the JetBrains Git client"
+  desc "Git client based on the IntelliJ platform"
   homepage "https://github.com/DetachHead/rebased"
 
   livecheck do
@@ -12,7 +19,6 @@ cask "rebased" do
     strategy :github_latest
   end
 
-  depends_on arch: :arm64
   depends_on :macos
 
   app "Rebased.app"
@@ -26,4 +32,19 @@ cask "rebased" do
     EOS
     set_permissions "rebased.wrapper.sh", "0755"
   end
+
+  postflight_steps do
+    run "xattr",
+        args: ["-rd", "com.apple.quarantine", "{{appdir}}/Rebased.app"]
+  end
+
+  uninstall quit: "io.github.detachhead.rebased"
+
+  zap trash: [
+    "~/Library/Application Support/detachhead",
+    "~/Library/Caches/detachhead",
+    "~/Library/Logs/detachhead",
+    "~/Library/Preferences/io.github.detachhead.rebased.plist",
+    "~/Library/Saved Application State/io.github.detachhead.rebased.savedState",
+  ]
 end
