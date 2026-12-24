@@ -22,16 +22,8 @@ cask "rebased" do
   depends_on :macos
 
   app "Rebased.app"
-  shimscript = "#{staged_path}/rebased.wrapper.sh"
-  binary shimscript, target: "rebased"
-
-  preflight_steps do
-    write_file "rebased.wrapper.sh", <<~EOS
-      #!/bin/sh
-      open -na "{{appdir}}/Rebased.app" --args "$@"
-    EOS
-    set_permissions "rebased.wrapper.sh", "0755"
-  end
+  command_wrapper "rebased",
+                  executable: "#{appdir}/Rebased.app/Contents/MacOS/rebased"
 
   postflight_steps do
     run "xattr",
