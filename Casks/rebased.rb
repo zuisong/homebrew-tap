@@ -8,6 +8,7 @@ cask "rebased" do
   homepage "https://github.com/DetachHead/rebased"
 
   livecheck do
+    url :url
     strategy :github_latest
   end
 
@@ -18,10 +19,11 @@ cask "rebased" do
   shimscript = "#{staged_path}/rebased.wrapper.sh"
   binary shimscript, target: "rebased"
 
-  preflight do
-    File.write shimscript, <<~EOS
+  preflight_steps do
+    write_file "rebased.wrapper.sh", <<~EOS
       #!/bin/sh
-      open -na "#{appdir}/Rebased.app" --args "$@"
+      open -na "{{appdir}}/Rebased.app" --args "$@"
     EOS
+    set_permissions "rebased.wrapper.sh", "0755"
   end
 end
