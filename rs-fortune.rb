@@ -1,8 +1,8 @@
 class RsFortune < Formula
   desc "Rust version of fortune"
   homepage "https://github.com/zuisong/rs-fortune"
-  url "https://github.com/zuisong/rs-fortune/releases/download/v0.10.0/rs-fortune-universal-apple-darwin.tar.gz"
-  sha256 "6bcf05495b11182d28d212bd951e04ebdc9e6011e90c12819d465de07200cda4"
+  url "https://github.com/zuisong/rs-fortune/releases/download/v0.11.0/rs-fortune-universal-apple-darwin.tar.gz"
+  sha256 "8b472d27b9ab4c9a1302f42ad3f86826a1d8f73eba2d3a8698d49d40229329fd"
   license "MIT"
 
   def install
